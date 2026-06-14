@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">	
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAMCOS Admin Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="sidebar">
+    <div class="logo">
+        <h2>SAMCOS</h2>
+    </div>
+
+    <ul>
+        <li class="active"><a href="#"><i class="fa fa-home"></i> Dashboard</a></li>
+        <li><a href="#members"><i class="fa fa-users"></i> Members</a></li>
+        <li><a href="#savings"><i class="fa fa-wallet"></i> Savings</a></li>
+        <li><a href="#loans"><i class="fa fa-money-bill"></i> Loans</a></li>
+        <li><a href="#reports"><i class="fa fa-chart-line"></i> Reports</a></li>
+        <li><a href="#settings"><i class="fa fa-cog"></i> Settings</a></li>
+        <li><a href="admin-login.html"><i class="fa fa-right-from-bracket"></i> Logout</a></li>
+    </ul>
+</div>
+
+<div class="main-content">
+
+    <div class="topbar">
+        <div>
+            <h1>Admin Dashboard</h1>
+            <p>Welcome to SAMCOS Management System</p>
+        </div>
+
+        <div class="admin-profile">
+            <img src="https://i.pravatar.cc/50" alt="admin">
+            <span>Administrator</span>
+        </div>
+    </div>
+
+    <div class="cards">
+        <div class="card">
+            <div>
+                <h3>Total Members</h3>
+                <h1 id="membersCount">0</h1>
+            </div>
+            <i class="fa fa-users"></i>
+        </div>
+
+        <div class="card">
+            <div>
+                <h3>Total Savings</h3>
+                <h1 id="savingsCount">₦0</h1>
+            </div>
+            <i class="fa fa-wallet"></i>
+        </div>
+
+        <div class="card">
+            <div>
+                <h3>Pending Loans</h3>
+                <h1 id="pendingLoans">0</h1>
+            </div>
+            <i class="fa fa-clock"></i>
+        </div>
+
+        <div class="card">
+            <div>
+                <h3>Approved Loans</h3>
+                <h1 id="approvedLoans">0</h1>
+            </div>
+            <i class="fa fa-check-circle"></i>
+        </div>
+    </div>
+
+    <div class="table-section" id="members">
+        <div class="section-title">
+            <h2>Registered Members</h2>
+            <button onclick="openAddMemberModal()">Add Member</button>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Savings</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="memberTable">
+            </tbody>
+        </table>
+    </div>
+
+    <div class="table-section" id="loans">
+        <div class="section-title">
+            <h2>Loan Requests</h2>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Member</th>
+                    <th>Loan Amount</th>
+                    <th>Duration</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="loanTable">
+            </tbody>
+        </table>
+    </div>
+
+    <div class="analytics">
+        <div class="chart-card">
+            <h2>Savings Analytics</h2>
+            <canvas id="savingsChart"></canvas>
+        </div>
+
+        <div class="chart-card">
+            <h2>Loan Analytics</h2>
+            <canvas id="loanChart"></canvas>
+        </div>
+    </div>
+
+</div>
+
+<div class="modal" id="memberModal">
+    <div class="modal-content">
+        <h2>Add New Member</h2>
+
+        <input type="text" id="name" placeholder="Full Name">
+        <input type="email" id="email" placeholder="Email Address">
+        <input type="text" id="phone" placeholder="Phone Number">
+        <input type="number" id="saving" placeholder="Savings Amount">
+
+        <div class="modal-buttons">
+            <button onclick="addMember()">Save Member</button>
+            <button class="close-btn" onclick="closeModal()">Close</button>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
